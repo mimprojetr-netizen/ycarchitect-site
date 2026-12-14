@@ -417,6 +417,7 @@ contact = f'''
         </select></label>
       <label class="full"><span>{t('Mesajınız', 'Your message')}</span><textarea name="mesaj" rows="6" required></textarea></label>
       <label class="check full"><input type="checkbox" name="kvkk" required> <span>{t('<a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum.', 'I have read the <a href="kvkk.html">Privacy Notice</a>.')}</span></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <button class="btn" type="submit">{t('Gönder', 'Send')} {ARROW}</button>
       <p class="form-note" aria-live="polite"></p>
     </form>
@@ -439,13 +440,13 @@ kv = f'''
       <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla YC ARCHITECT, iletişim formu veya e-posta yoluyla bize ilettiğiniz ad, soyad, e-posta, telefon ve mesaj içeriğinizi yalnızca talebinize yanıt vermek ve teklif sürecini yürütmek amacıyla işler.</p>
       <p>Bu veriler açık rızanız olmadan üçüncü kişilerle paylaşılmaz; yalnızca yasal yükümlülükler halinde yetkili kurumlara aktarılabilir. Verileriniz, amacın gerektirdiği süre boyunca saklanır.</p>
       <p>Kanunun 11. maddesi kapsamındaki haklarınızı (verilerinize erişme, düzeltme, silme, itiraz) kullanmak için <a href="mailto:{MAIL}">{MAIL}</a> adresine yazabilirsiniz.</p>
-      <p>Bu site çerez kullanmaz; yazı tipleri Google Fonts, görseller Unsplash üzerinden yüklenir.</p>
+      <p>İletişim formu mesajları FormSubmit (formsubmit.co) hizmeti aracılığıyla e-posta adresimize iletilir. Bu site çerez kullanmaz; yazı tipleri Google Fonts, görseller Unsplash üzerinden yüklenir.</p>
     </div>
     <div class="en" lang="en">
       <p>Under Turkish Personal Data Protection Law No. 6698, YC ARCHITECT, as data controller, processes the name, email, phone and message you send us via the contact form or email solely to respond to your request and prepare a proposal.</p>
       <p>Your data is not shared with third parties without your consent, except where required by law, and is kept only as long as necessary for this purpose.</p>
       <p>To exercise your rights (access, correction, deletion, objection), write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
-      <p>This site does not use cookies; fonts load from Google Fonts and images from Unsplash.</p>
+      <p>Contact form messages are delivered to our inbox via the FormSubmit (formsubmit.co) service. This site does not use cookies; fonts load from Google Fonts and images from Unsplash.</p>
     </div>
   </div>
 </section>
