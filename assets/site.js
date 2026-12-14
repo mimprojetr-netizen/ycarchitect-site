@@ -36,7 +36,7 @@
     els.forEach(function(el){el.classList.add('rv');io.observe(el)});
   }
 
-  // İletişim formu: FormSubmit ile doğrudan info@ adresine gönderir; hata olursa e-posta uygulamasını açar
+  // İletişim formu: Web3Forms ile doğrudan info@ adresine gönderir; hata olursa e-posta uygulamasını açar
   var f=document.getElementById('contact-form');
   if(f){
     f.addEventListener('submit',function(e){
@@ -47,11 +47,12 @@
       if(d.get('_honey'))return;
       var payload={
         'Ad Soyad':d.get('ad'), 'E-posta':d.get('eposta'), 'Telefon':d.get('telefon')||'-', 'Konu':konu, 'Mesaj':d.get('mesaj'),
-        _replyto:d.get('eposta'), _subject:'[Web] '+konu+' — '+d.get('ad'), _template:'table', _captcha:'false'
+        access_key:'34e970a1-3d4e-40d5-91f1-dcda5cecb7bc', from_name:'YC ARCHITECT Web Sitesi',
+        replyto:d.get('eposta'), subject:'[Web] '+konu+' — '+d.get('ad'), botcheck:''
       };
       btn.disabled=true; note.textContent=en?'Sending…':'Gönderiliyor…';
       var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort()},12000);
-      fetch('https://formsubmit.co/ajax/info@ycarchitect.com.tr',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){return r.json()})
         .then(function(j){
           if(String(j.success)!=='true')throw new Error(j.message||'fail');
