@@ -95,7 +95,7 @@ def page(fname, title_tr, title_en, body, active='', dark=False, desc=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script>try{{if(localStorage.getItem('yc-lang')==='en')document.documentElement.lang='en'}}catch(e){{}}</script>
 </head>
 <body data-title-tr="{title_tr} — YC ARCHITECT" data-title-en="{title_en} — YC ARCHITECT">
@@ -104,7 +104,7 @@ def page(fname, title_tr, title_en, body, active='', dark=False, desc=''):
 {body}
 </main>
 {FOOT}
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
 '''

@@ -50,7 +50,8 @@
         _replyto:d.get('eposta'), _subject:'[Web] '+konu+' — '+d.get('ad'), _template:'table', _captcha:'false'
       };
       btn.disabled=true; note.textContent=en?'Sending…':'Gönderiliyor…';
-      fetch('https://formsubmit.co/ajax/info@ycarchitect.com.tr',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort()},12000);
+      fetch('https://formsubmit.co/ajax/info@ycarchitect.com.tr',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){return r.json()})
         .then(function(j){
           if(String(j.success)!=='true')throw new Error(j.message||'fail');
